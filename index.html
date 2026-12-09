@@ -1,0 +1,1304 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Monte o Jogador Perfeito na Quadra Bela Vista</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts expressivas e estilizadas -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cinzel+Decorative:wght@700;900&family=Orbitron:wght@600;800;900&family=Outfit:wght@400;600;700;800;900&family=Russo+One&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-void: #05040a;
+      --purple-neon: #a855f7;
+      --purple-deep: #581c87;
+      --gold-fenomeno: #facc15;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-void);
+      color: #ffffff;
+      font-family: 'Outfit', sans-serif;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* Fontes personalizadas */
+    .font-display {
+      font-family: 'Russo One', sans-serif;
+    }
+    .font-card {
+      font-family: 'Bebas Neue', sans-serif;
+    }
+    .font-cyber {
+      font-family: 'Orbitron', sans-serif;
+    }
+    .font-royal {
+      font-family: 'Cinzel Decorative', serif;
+    }
+
+    /* Fundo Espacial Black + Roxo */
+    .space-backdrop {
+      background:
+        radial-gradient(ellipse at 20% 15%, rgba(126, 34, 206, 0.25) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 80%, rgba(88, 28, 135, 0.28) 0%, transparent 55%),
+        radial-gradient(circle at 50% 50%, rgba(15, 10, 28, 0.92) 0%, #040308 100%);
+    }
+
+    /* Título Chamativo Black & Roxo */
+    .title-black-purple {
+      background: linear-gradient(180deg, #ffffff 0%, #e9d5ff 35%, #a855f7 75%, #4c1d95 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 4px 18px rgba(168, 85, 247, 0.55));
+    }
+
+    .title-quadra-badge {
+      background: linear-gradient(135deg, #090612 0%, #1e1035 50%, #090612 100%);
+      border: 1.5px solid rgba(168, 85, 247, 0.65);
+      box-shadow: 0 0 25px rgba(168, 85, 247, 0.35), inset 0 0 15px rgba(126, 34, 206, 0.35);
+    }
+
+    /* Botão Iniciar Neon Roxo/Black */
+    .btn-start-neon {
+      background: linear-gradient(135deg, #0d071a 0%, #3b0764 45%, #7e22ce 100%);
+      border: 2px solid #c084fc;
+      box-shadow: 0 0 25px rgba(168, 85, 247, 0.6), inset 0 0 12px rgba(216, 180, 254, 0.3);
+      transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .btn-start-neon:hover {
+      transform: translateY(-3px) scale(1.03);
+      box-shadow: 0 0 40px rgba(192, 132, 252, 0.9), inset 0 0 18px rgba(255, 255, 255, 0.35);
+    }
+    .btn-start-neon:active {
+      transform: scale(0.97);
+    }
+
+    /* Carta Estilo THE FENÔMENO (Letras Amarelas, Overalls e Números Brancos) */
+    .fenomeno-card {
+      background:
+        radial-gradient(circle at 50% 18%, rgba(250, 204, 21, 0.16) 0%, transparent 55%),
+        linear-gradient(165deg, #17151c 0%, #0b0a0f 55%, #191421 100%);
+      border: 2px solid #eab308;
+      box-shadow:
+        0 12px 35px rgba(0, 0, 0, 0.85),
+        0 0 22px rgba(234, 179, 8, 0.28),
+        inset 0 0 18px rgba(234, 179, 8, 0.12);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Carta Rara (Miguel, Victor, Octávio) */
+    .fenomeno-card.card-legend {
+      background:
+        radial-gradient(circle at 50% 15%, rgba(192, 132, 252, 0.35) 0%, transparent 55%),
+        radial-gradient(circle at 80% 80%, rgba(250, 204, 21, 0.25) 0%, transparent 50%),
+        linear-gradient(160deg, #1e0b36 0%, #090512 55%, #241338 100%);
+      border: 2.5px solid #facc15;
+      box-shadow:
+        0 0 35px rgba(168, 85, 247, 0.65),
+        0 0 25px rgba(250, 204, 21, 0.45),
+        inset 0 0 25px rgba(192, 132, 252, 0.35);
+      animation: legendPulse 2.2s infinite alternate;
+    }
+
+    @keyframes legendPulse {
+      from { box-shadow: 0 0 25px rgba(168, 85, 247, 0.55), 0 0 15px rgba(250, 204, 21, 0.35); }
+      to { box-shadow: 0 0 45px rgba(192, 132, 252, 0.9), 0 0 30px rgba(250, 204, 21, 0.7); }
+    }
+
+    /* Carta Bagre / Engraçada (João Negão, Tutu) */
+    .fenomeno-card.card-bronze {
+      background: linear-gradient(165deg, #1c1613 0%, #0d0a09 65%, #1f1714 100%);
+      border: 2px solid #a16207;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.85);
+    }
+
+    /* Brilho metálico diagonal na carta */
+    .fenomeno-card::before {
+      content: "";
+      position: absolute;
+      top: -50%;
+      left: -60%;
+      width: 40%;
+      height: 200%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.08), transparent);
+      transform: rotate(25deg);
+      pointer-events: none;
+      animation: cardShine 4.5s infinite linear;
+    }
+
+    @keyframes cardShine {
+      0% { left: -60%; }
+      45% { left: 140%; }
+      100% { left: 140%; }
+    }
+
+    /* Rótulos amarelos e valores brancos idênticos à referência */
+    .stat-label-yellow {
+      color: #facc15;
+      font-family: 'Bebas Neue', sans-serif;
+      letter-spacing: 0.06em;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
+    }
+
+    .stat-value-white {
+      color: #ffffff;
+      font-family: 'Bebas Neue', sans-serif;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.95);
+    }
+
+    /* Botão de atributo selecionável na carta sorteada */
+    .stat-pick-btn {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(250, 204, 21, 0.25);
+      transition: all 0.18s ease;
+    }
+    .stat-pick-btn:hover:not(:disabled) {
+      background: rgba(250, 204, 21, 0.2);
+      border-color: #facc15;
+      transform: scale(1.03);
+      box-shadow: 0 0 14px rgba(250, 204, 21, 0.35);
+    }
+    .stat-pick-btn:disabled {
+      opacity: 0.32;
+      cursor: not-allowed;
+      border-color: rgba(255, 255, 255, 0.08);
+      text-decoration: line-through;
+    }
+
+    /* Animação de flutuação suave */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+    .animate-float {
+      animation: floatSlow 4s ease-in-out infinite;
+    }
+
+    /* Animação de entrada da tela */
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.92) translateY(12px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .animate-pop {
+      animation: popIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Gradiente arco-íris/neon para tela final e banners */
+    .gradient-colorful-text {
+      background: linear-gradient(90deg, #facc15, #f472b6, #c084fc, #38bdf8, #facc15);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shineText 3s linear infinite;
+    }
+    @keyframes shineText {
+      to { background-position: 200% center; }
+    }
+  </style>
+</head>
+<body class="space-backdrop text-white selection:bg-purple-600 selection:text-white">
+
+  <!-- Canvas de Estrelas Espaciais & Confetes (quando nota 10) -->
+  <canvas id="space-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
+
+  <!-- Botão Flutuante de Som -->
+  <button id="sound-toggle" onclick="toggleSound()" title="Alternar Som"
+    class="fixed top-3 right-3 z-50 bg-black/70 border border-purple-500/40 hover:border-purple-400 text-purple-200 px-3 py-2 rounded-full text-xs sm:text-sm font-semibold backdrop-blur-md flex items-center gap-1.5 shadow-lg transition">
+    <span id="sound-icon">🔊</span>
+    <span class="hidden sm:inline" id="sound-label">Som ON</span>
+  </button>
+
+  <!-- =========================================================
+       TELA 1: INÍCIO (ESTILO BLACK / ROXO ESPACIAL DECORATIVO)
+  ========================================================== -->
+  <section id="screen-start" class="relative z-10 min-h-screen flex flex-col justify-between items-center px-4 py-8 sm:py-12 overflow-hidden">
+
+    <!-- Elementos Decorativos de Canto: Silhuetas Monocromáticas Black/Roxo de Lendas e Escudos -->
+    <!-- Canto Superior Esquerdo: Escudo Genérico Roxo/Black -->
+    <div class="pointer-events-none fixed top-4 left-4 opacity-30 sm:opacity-45 animate-float">
+      <svg class="w-20 h-24 sm:w-28 sm:h-32" viewBox="0 0 120 140" fill="none">
+        <path d="M60 6L108 24V66C108 99 87 124 60 134C33 124 12 99 12 66V24L60 6Z" fill="#0b0614" stroke="#7e22ce" stroke-width="3"/>
+        <path d="M60 16L98 30V65C98 92 81 113 60 122C39 113 22 92 22 65V30L60 16Z" fill="#170b29" stroke="#a855f7" stroke-width="1.5" stroke-dasharray="4 3"/>
+        <polygon points="60,34 66,52 85,52 70,63 75,81 60,70 45,81 50,63 35,52 54,52" fill="#581c87" stroke="#c084fc" stroke-width="1.2"/>
+        <text x="60" y="102" text-anchor="middle" fill="#a855f7" font-family="Orbitron" font-size="11" font-weight="900">BVFC</text>
+      </svg>
+    </div>
+
+    <!-- Canto Superior Direito: Escudo Imperial Black/Roxo -->
+    <div class="pointer-events-none fixed top-14 right-4 opacity-25 sm:opacity-40 animate-float" style="animation-delay: 1.5s;">
+      <svg class="w-20 h-24 sm:w-28 sm:h-32" viewBox="0 0 120 140" fill="none">
+        <path d="M20 18H100L92 84C88 108 74 124 60 132C46 124 32 108 28 84L20 18Z" fill="#090510" stroke="#6b21a8" stroke-width="3"/>
+        <line x1="60" y1="18" x2="60" y2="132" stroke="#7e22ce" stroke-width="2"/>
+        <line x1="23" y1="64" x2="97" y2="64" stroke="#7e22ce" stroke-width="2"/>
+        <circle cx="60" cy="64" r="18" fill="#140924" stroke="#a855f7" stroke-width="2"/>
+        <text x="60" y="68" text-anchor="middle" fill="#d8b4fe" font-family="Russo One" font-size="11">10</text>
+      </svg>
+    </div>
+
+    <!-- Canto Inferior Esquerdo: Silhueta Artística de Craque Dando Chute/Voleio (Monocromático Roxo/Preto) -->
+    <div class="pointer-events-none fixed bottom-2 left-1 sm:left-4 opacity-30 sm:opacity-45">
+      <svg class="w-36 h-36 sm:w-52 sm:h-52" viewBox="0 0 200 200" fill="none">
+        <defs>
+          <linearGradient id="legendGrad1" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#a855f7" stop-opacity="0.65"/>
+            <stop offset="100%" stop-color="#090512" stop-opacity="0.95"/>
+          </linearGradient>
+        </defs>
+        <circle cx="95" cy="110" r="72" fill="url(#legendGrad1)" opacity="0.25"/>
+        <!-- Silhueta estilizada jogador chutando -->
+        <path d="M115 44C122 44 127 49 127 56C127 63 122 68 115 68C108 68 103 63 103 56C103 49 108 44 115 44ZM96 74L124 82L144 66L152 75L128 97L116 122L148 148L139 158L102 132L82 168L70 162L92 114L76 96L54 106L49 95L84 76C88 74 92 73 96 74Z"
+              fill="#0c0717" stroke="#9333ea" stroke-width="2.2"/>
+        <!-- Bola de futebol -->
+        <circle cx="162" cy="132" r="11" fill="#130924" stroke="#c084fc" stroke-width="2"/>
+        <path d="M157 128L162 125L167 128L165 134H159L157 128Z" fill="#a855f7"/>
+      </svg>
+    </div>
+
+    <!-- Canto Inferior Direito: Silhueta Artística de Craque Comemorando / Driblando -->
+    <div class="pointer-events-none fixed bottom-2 right-1 sm:right-4 opacity-30 sm:opacity-45">
+      <svg class="w-36 h-36 sm:w-52 sm:h-52" viewBox="0 0 200 200" fill="none">
+        <circle cx="105" cy="112" r="70" fill="#581c87" opacity="0.22"/>
+        <!-- Silhueta estilizada camisa 10 -->
+        <path d="M98 40C105 40 111 46 111 53C111 60 105 66 98 66C91 66 85 60 85 53C85 46 91 40 98 40ZM74 74C82 70 114 70 122 74L146 56L154 66L126 90L122 126L136 168L122 172L106 134L92 172L78 168L90 126L84 90L54 70L62 59L74 74Z"
+              fill="#0c0717" stroke="#a855f7" stroke-width="2.2"/>
+        <text x="104" y="106" text-anchor="middle" fill="#c084fc" font-family="Russo One" font-size="14">10</text>
+      </svg>
+    </div>
+
+    <!-- Topo: Tag Espacial -->
+    <div class="mt-4 sm:mt-6 text-center z-10">
+      <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs sm:text-sm font-cyber tracking-wider uppercase bg-black/80 border border-purple-500/50 text-purple-300 shadow-[0_0_20px_rgba(168,85,247,0.3)]">
+        <span class="w-2 h-2 rounded-full bg-purple-400 animate-ping"></span>
+        Edição Galáctica • Draft dos Amigos
+      </span>
+    </div>
+
+    <!-- Centro: Título Principal Estilizado (Sem ser tudo maiúsculo, letras bonitas e coloridas black/roxo) -->
+    <div class="max-w-3xl mx-auto text-center my-auto px-3 z-10 animate-pop">
+      <p class="font-royal text-lg sm:text-2xl md:text-3xl font-bold tracking-wide text-purple-300 mb-2 drop-shadow-[0_2px_10px_rgba(168,85,247,0.7)]">
+        Seja bem vindo(a) ao
+      </p>
+
+      <h1 class="font-display text-4xl sm:text-6xl md:text-7xl leading-tight tracking-tight title-black-purple mb-5">
+        Monte o Jogador Perfeito
+      </h1>
+
+      <div class="inline-block title-quadra-badge rounded-2xl px-6 py-3 sm:px-8 sm:py-4 mb-8">
+        <span class="font-royal text-xl sm:text-3xl md:text-4xl font-black bg-gradient-to-r from-purple-300 via-fuchsia-400 to-purple-500 bg-clip-text text-transparent">
+          na Quadra Bela Vista
+        </span>
+      </div>
+
+      <p class="max-w-xl mx-auto text-sm sm:text-base text-purple-200/80 mb-8 leading-relaxed">
+        Sorteie a resenha da quadra, roube o melhor atributo de cada amigo que aparecer na roleta e descubra se você consegue montar um craque <span class="text-purple-300 font-bold">Nota 10</span>.
+      </p>
+
+      <!-- Botão Iniciar Chamativo -->
+      <div class="flex flex-col items-center gap-4">
+        <button onclick="startDraftSequence()"
+          class="btn-start-neon rounded-2xl px-10 py-4 sm:px-14 sm:py-5 cursor-pointer group">
+          <span class="font-royal text-2xl sm:text-3xl font-black tracking-wider bg-gradient-to-r from-white via-purple-200 to-fuchsia-300 bg-clip-text text-transparent group-hover:from-yellow-200 group-hover:to-purple-200 transition-all">
+            Iniciar
+          </span>
+        </button>
+        <span class="text-xs text-purple-400/75 font-cyber tracking-widest">
+          18 JOGADORES • 8 RODADAS DE DRAFT
+        </span>
+      </div>
+    </div>
+
+    <!-- Rodapé discreto -->
+    <div class="text-center text-xs text-purple-400/60 z-10">
+      Quadra Bela Vista • Modo Draft The Fenômeno
+    </div>
+  </section>
+
+  <!-- =========================================================
+       TELA DE TRANSIÇÃO: "Começar os Drafts!"
+  ========================================================== -->
+  <section id="screen-transition" class="hidden fixed inset-0 z-40 bg-black/95 backdrop-blur-xl flex flex-col items-center justify-center px-4 text-center">
+    <div class="animate-pop">
+      <div class="text-purple-400 font-cyber text-xs sm:text-sm tracking-[0.35em] uppercase mb-3">
+        Preparando a Roleta da Bela Vista...
+      </div>
+      <h2 class="font-display text-4xl sm:text-6xl md:text-7xl gradient-colorful-text drop-shadow-[0_0_30px_rgba(168,85,247,0.8)] mb-4">
+        Começar os Drafts!
+      </h2>
+      <div class="w-48 sm:w-64 h-1.5 mx-auto bg-purple-950 rounded-full overflow-hidden border border-purple-500/40">
+        <div id="transition-bar" class="h-full bg-gradient-to-r from-purple-500 via-yellow-400 to-fuchsia-500 w-0 transition-all duration-1000"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       TELA 2: DRAFTS (ESTILO IDÊNTICO AO THE FENÔMENO)
+  ========================================================== -->
+  <section id="screen-draft" class="hidden relative z-10 min-h-screen flex flex-col justify-between px-3 sm:px-6 py-4 sm:py-6 max-w-6xl mx-auto">
+
+    <!-- Cabeçalho do Draft -->
+    <header class="flex flex-wrap items-center justify-between gap-2 bg-black/70 border border-purple-500/30 rounded-2xl px-4 py-3 backdrop-blur-md">
+      <div>
+        <h2 class="font-display text-lg sm:text-2xl gradient-colorful-text leading-none">
+          Começar os Drafts
+        </h2>
+        <p class="text-xs text-purple-300/80 mt-1">
+          Escolha <span class="text-yellow-400 font-bold">1 atributo</span> do jogador sorteado para o seu craque
+        </p>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <div class="bg-purple-950/70 border border-purple-500/40 rounded-xl px-3 py-1.5 text-center">
+          <div class="text-[10px] uppercase tracking-wider text-purple-300 font-cyber">Rodada</div>
+          <div id="round-counter" class="font-card text-xl sm:text-2xl text-yellow-400 leading-none">1 / 8</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Área Principal: Carta Sorteada (Centro) + Sua Carta em Construção (Lado/Abaixo) -->
+    <main class="grid grid-cols-1 lg:grid-cols-12 gap-5 my-4 items-start">
+
+      <!-- COLUNA ESQUERDA / PRINCIPAL (7 cols): JOGADOR SORTEADO NA ROLETA -->
+      <div class="lg:col-span-7 flex flex-col items-center">
+        <div class="w-full max-w-md">
+          <!-- Status do Sorteio -->
+          <div id="spin-status" class="text-center mb-2">
+            <span class="inline-block px-3 py-1 rounded-full text-xs font-cyber uppercase tracking-wider bg-yellow-500/15 border border-yellow-400/40 text-yellow-300">
+              Sorteando craque da Bela Vista...
+            </span>
+          </div>
+
+          <!-- CARTA ESTILO THE FENÔMENO (Letras Amarelas, Overalls e Números Brancos) -->
+          <div id="drawn-card" class="fenomeno-card rounded-3xl p-4 sm:p-6 transition-all duration-300">
+            <!-- Topo da Carta: Overall Branco + Posição Amarela + Raridade -->
+            <div class="flex items-start justify-between border-b border-yellow-500/25 pb-3 mb-3">
+              <div class="flex items-center gap-3">
+                <div class="text-center bg-black/60 border border-yellow-500/40 rounded-2xl px-3.5 py-2 min-w-[74px]">
+                  <div id="drawn-ovr" class="stat-value-white text-4xl sm:text-5xl leading-none">--</div>
+                  <div class="stat-label-yellow text-sm sm:text-base leading-none mt-0.5">OVR</div>
+                </div>
+                <div>
+                  <div id="drawn-badge" class="inline-block text-[11px] font-cyber uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-yellow-500/20 text-yellow-300 border border-yellow-400/40 mb-1">
+                    BELA VISTA
+                  </div>
+                  <h3 id="drawn-name" class="font-display text-2xl sm:text-3xl text-white tracking-wide leading-tight">
+                    ???
+                  </h3>
+                  <p id="drawn-desc" class="stat-label-yellow text-base sm:text-lg tracking-wider">
+                    Sorteando...
+                  </p>
+                </div>
+              </div>
+
+              <!-- Escudo Mini Quadra Bela Vista -->
+              <div class="w-11 h-12 rounded-xl bg-black/70 border border-yellow-500/35 flex flex-col items-center justify-center shrink-0">
+                <span class="text-yellow-400 font-display text-xs">BV</span>
+                <span class="text-[9px] text-white/80 font-cyber">FUT</span>
+              </div>
+            </div>
+
+            <!-- Instrução rápida -->
+            <div id="pick-instruction" class="text-center text-xs sm:text-sm text-yellow-200/90 bg-yellow-500/10 border border-yellow-500/25 rounded-xl py-1.5 px-3 mb-3 font-medium">
+              Aguarde a roleta parar para escolher 1 atributo!
+            </div>
+
+            <!-- Grade de Atributos Clicáveis (6 Stats Numéricos + Fintas + Perna Ruim) -->
+            <div id="drawn-stats-grid" class="grid grid-cols-2 gap-2 sm:gap-2.5">
+              <!-- Preenchido via JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- COLUNA DIREITA (5 cols): SUA CARTA SENDO MONTADA (THE FENÔMENO) -->
+      <div class="lg:col-span-5 flex flex-col items-center">
+        <div class="w-full max-w-md bg-black/75 border border-purple-500/40 rounded-3xl p-4 sm:p-5 backdrop-blur-md shadow-[0_0_30px_rgba(88,28,135,0.3)]">
+          <div class="flex items-center justify-between border-b border-purple-500/30 pb-3 mb-3">
+            <div>
+              <span class="text-[10px] font-cyber uppercase tracking-widest text-purple-400">Seu Jogador Perfeito</span>
+              <h3 class="font-display text-xl sm:text-2xl text-white">Carta Bela Vista</h3>
+            </div>
+            <div class="text-right bg-purple-950/80 border border-yellow-400/50 rounded-2xl px-3.5 py-1.5">
+              <div id="my-live-ovr" class="stat-value-white text-3xl sm:text-4xl leading-none">--</div>
+              <div class="stat-label-yellow text-xs leading-none">OVR PARCIAL</div>
+            </div>
+          </div>
+
+          <!-- Lista dos 8 Slots do Jogador Perfeito -->
+          <div id="my-player-slots" class="grid grid-cols-2 gap-2">
+            <!-- Preenchido via JS -->
+          </div>
+
+          <div class="mt-3 pt-2.5 border-t border-purple-500/20 flex items-center justify-between text-xs text-purple-300/80">
+            <span>Atributos preenchidos:</span>
+            <span id="slots-progress" class="font-cyber font-bold text-yellow-400">0 / 8</span>
+          </div>
+        </div>
+      </div>
+
+    </main>
+
+    <!-- Barra Inferior com Histórico Rápido -->
+    <footer class="bg-black/60 border border-purple-500/25 rounded-2xl px-4 py-2.5 text-xs text-purple-200/80 flex flex-wrap items-center justify-between gap-2">
+      <span>Dica: <strong class="text-yellow-400">Miguel (GOAT)</strong>, <strong class="text-yellow-400">Victor (Lenda)</strong> e <strong class="text-yellow-400">Octávio (Supremo)</strong> são raríssimos!</span>
+      <span id="pool-info" class="font-cyber text-[11px] text-purple-400">Elenco: 18 craques</span>
+    </footer>
+  </section>
+
+  <!-- =========================================================
+       TELA 3: RESULTADO FINAL & NOTA JUSTA DA IA (0 A 10)
+  ========================================================== -->
+  <section id="screen-result" class="hidden relative z-10 min-h-screen flex flex-col items-center justify-center px-4 py-8">
+    <div class="max-w-3xl w-full mx-auto animate-pop">
+
+      <!-- Banner de Celebração Especial (Aparece em Nota 10 ou Super Craque) -->
+      <div id="perfection-banner" class="hidden mb-6 rounded-3xl p-5 sm:p-6 text-center bg-gradient-to-r from-purple-950 via-fuchsia-950 to-purple-950 border-2 border-yellow-400 shadow-[0_0_50px_rgba(250,204,21,0.65)]">
+        <div class="text-3xl sm:text-5xl mb-2">🏆👑🔥</div>
+        <h2 class="font-royal text-2xl sm:text-4xl font-black gradient-colorful-text mb-2">
+          PARABÉNS! PERFEIÇÃO ABSOLUTA!
+        </h2>
+        <p class="text-sm sm:text-base text-yellow-200 font-medium max-w-xl mx-auto">
+          Você desafiou todas as probabilidades da Quadra Bela Vista e montou uma entidade imparável do futebol! Nem os melhores olheiros do mundo acreditam nessa carta!
+        </p>
+      </div>
+
+      <!-- Título da Tela de Nota -->
+      <div class="text-center mb-6">
+        <span class="inline-block px-4 py-1 rounded-full text-xs font-cyber uppercase tracking-widest bg-purple-900/60 border border-purple-400/50 text-purple-200 mb-2">
+          Avaliação Oficial da IA • Quadra Bela Vista
+        </span>
+        <h2 class="font-display text-3xl sm:text-5xl gradient-colorful-text">
+          Seu Jogador Está Pronto!
+        </h2>
+      </div>
+
+      <!-- Card Principal de Resultado (Carta Final + Nota 0 a 10) -->
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-stretch">
+
+        <!-- Carta Final Montada (Estilo The Fenômeno) -->
+        <div class="md:col-span-6">
+          <div id="final-card-box" class="fenomeno-card rounded-3xl p-5 h-full flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between border-b border-yellow-500/30 pb-3 mb-4">
+                <div class="flex items-center gap-3">
+                  <div class="bg-black/75 border border-yellow-400 rounded-2xl px-4 py-2 text-center">
+                    <div id="final-ovr" class="stat-value-white text-5xl leading-none">99</div>
+                    <div class="stat-label-yellow text-base leading-none mt-0.5">OVR</div>
+                  </div>
+                  <div>
+                    <span class="text-[11px] font-cyber uppercase tracking-widest text-yellow-400">Híbrido Supremo</span>
+                    <h3 class="font-display text-2xl text-white">Craque Bela Vista</h3>
+                    <p id="final-archetype" class="stat-label-yellow text-lg">Lenda da Quadra</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Atributos Finais e quem contribuiu -->
+              <div id="final-stats-list" class="grid grid-cols-2 gap-2">
+                <!-- Preenchido via JS -->
+              </div>
+            </div>
+
+            <div class="mt-4 pt-3 border-t border-yellow-500/20 text-center text-[11px] font-cyber text-yellow-300/80 uppercase tracking-widest">
+              Draft Oficial • Quadra Bela Vista
+            </div>
+          </div>
+        </div>
+
+        <!-- Painel da Nota Justa de 0 a 10 + Análise da IA -->
+        <div class="md:col-span-6 flex flex-col justify-between bg-black/80 border-2 border-purple-500/50 rounded-3xl p-5 sm:p-6 backdrop-blur-xl shadow-[0_0_35px_rgba(168,85,247,0.3)]">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="font-cyber text-xs uppercase tracking-widest text-purple-300">Nota da IA</span>
+              <span id="grade-tag" class="px-3 py-1 rounded-full text-xs font-bold bg-purple-600/40 border border-purple-400 text-purple-100">
+                Análise Técnica
+              </span>
+            </div>
+
+            <!-- Nota Gigante Colorida -->
+            <div class="flex items-baseline gap-2 my-2">
+              <span id="ai-score-number" class="font-display text-6xl sm:text-7xl gradient-colorful-text leading-none">
+                8.4
+              </span>
+              <span class="font-display text-2xl sm:text-3xl text-purple-400">/ 10</span>
+            </div>
+
+            <!-- Barra de Progresso da Nota -->
+            <div class="w-full h-3 bg-purple-950 rounded-full overflow-hidden border border-purple-500/40 mb-4">
+              <div id="ai-score-bar" class="h-full bg-gradient-to-r from-purple-500 via-fuchsia-500 to-yellow-400 transition-all duration-1000" style="width: 0%"></div>
+            </div>
+
+            <!-- Veredito / Descrição do que faltou para o 10 -->
+            <div class="bg-purple-950/40 border border-purple-500/30 rounded-2xl p-4 space-y-2.5">
+              <h4 id="ai-verdict-title" class="font-display text-lg text-yellow-400">
+                Quase lá, faltou detalhe!
+              </h4>
+              <p id="ai-verdict-text" class="text-xs sm:text-sm text-purple-100/90 leading-relaxed">
+                Carregando análise...
+              </p>
+              <div id="ai-missing-points" class="pt-2 border-t border-purple-500/20 text-xs text-purple-300 space-y-1">
+                <!-- Lista específica do que faltou para tirar 10 -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Botões Finais: Tentar de Novo ou Voltar do Início -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-6">
+            <button onclick="restartDraftDirectly()"
+              class="w-full py-3.5 px-4 rounded-2xl font-display text-base sm:text-lg tracking-wide bg-gradient-to-r from-purple-700 via-fuchsia-600 to-purple-700 hover:from-purple-600 hover:to-fuchsia-500 text-white border border-purple-300/50 shadow-[0_0_20px_rgba(168,85,247,0.5)] transition transform hover:scale-[1.02] active:scale-[0.98] cursor-pointer">
+              🔄 Tentar de Novo
+            </button>
+            <button onclick="goToStartScreen()"
+              class="w-full py-3.5 px-4 rounded-2xl font-display text-base sm:text-lg tracking-wide bg-black/90 hover:bg-purple-950/70 text-purple-200 border border-purple-500/50 transition transform hover:scale-[1.02] active:scale-[0.98] cursor-pointer">
+              🏠 Voltar do Início
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <script>
+    /* =========================================================================
+       1. ELENCO OFICIAL DA QUADRA BELA VISTA (18 JOGADORES E SUAS CARACTERÍSTICAS)
+       - Raros (chance bem difícil): Miguel (GOAT), Victor (Lenda), Octávio (Supremo)
+       - Rótulos e atributos exatamente conforme pedido
+    ========================================================================= */
+    const PLAYERS_DB = [
+      {
+        id: 'samir',
+        name: 'Samir',
+        desc: 'Tanque da Bela Vista',
+        rarity: 'common',
+        weight: 8.5,
+        stats: { vel: 73, fin: 80, pas: 71, dri: 72, mar: 74, fis: 90, fintas: 2, pernaRuim: 3 }
+      },
+      {
+        id: 'victor',
+        name: 'Victor',
+        desc: 'Lenda',
+        rarity: 'legend',
+        weight: 1.4, // Bem difícil de cair
+        stats: { vel: 84, fin: 98, pas: 83, dri: 95, mar: 80, fis: 82, fintas: 4, pernaRuim: 5 }
+      },
+      {
+        id: 'miguel',
+        name: 'Miguel',
+        desc: 'GOAT',
+        rarity: 'legend',
+        weight: 1.2, // Raríssimo (o melhor do elenco)
+        stats: { vel: 89, fin: 88, pas: 90, dri: 99, mar: 90, fis: 86, fintas: 5, pernaRuim: 3 }
+      },
+      {
+        id: 'renan',
+        name: 'Renan',
+        desc: 'Coringa da Quadra',
+        rarity: 'common',
+        weight: 8.0,
+        stats: { vel: 80, fin: 85, pas: 74, dri: 73, mar: 88, fis: 72, fintas: 3, pernaRuim: 4 }
+      },
+      {
+        id: 'diogo',
+        name: 'Diogo',
+        desc: 'Xerife',
+        rarity: 'common',
+        weight: 7.5,
+        stats: { vel: 81, fin: 80, pas: 82, dri: 81, mar: 90, fis: 83, fintas: 3, pernaRuim: 3 }
+      },
+      {
+        id: 'tulio',
+        name: 'Túlio',
+        desc: 'Incansável',
+        rarity: 'common',
+        weight: 8.5,
+        stats: { vel: 80, fin: 68, pas: 70, dri: 69, mar: 88, fis: 74, fintas: 2, pernaRuim: 2 }
+      },
+      {
+        id: 'sorriso',
+        name: 'Sorriso',
+        desc: 'Muralha',
+        rarity: 'common',
+        weight: 8.5,
+        stats: { vel: 68, fin: 62, pas: 66, dri: 65, mar: 89, fis: 71, fintas: 2, pernaRuim: 2 }
+      },
+      {
+        id: 'robinho',
+        name: 'Robinho',
+        desc: 'Flecha',
+        rarity: 'common',
+        weight: 8.0,
+        stats: { vel: 95, fin: 74, pas: 73, dri: 76, mar: 88, fis: 72, fintas: 3, pernaRuim: 3 }
+      },
+      {
+        id: 'lulinha',
+        name: 'Lulinha',
+        desc: 'Motorzinho',
+        rarity: 'common',
+        weight: 7.8,
+        stats: { vel: 90, fin: 74, pas: 76, dri: 88, mar: 88, fis: 73, fintas: 4, pernaRuim: 3 }
+      },
+      {
+        id: 'luis_gustavo',
+        name: 'Luís Gustavo',
+        desc: 'Cão de Guarda',
+        rarity: 'common',
+        weight: 8.5,
+        stats: { vel: 67, fin: 61, pas: 66, dri: 64, mar: 95, fis: 73, fintas: 2, pernaRuim: 2 }
+      },
+      {
+        id: 'natan',
+        name: 'Natan',
+        desc: 'Carrapato',
+        rarity: 'common',
+        weight: 8.5,
+        stats: { vel: 69, fin: 60, pas: 65, dri: 63, mar: 87, fis: 70, fintas: 2, pernaRuim: 2 }
+      },
+      {
+        id: 'walify',
+        name: 'Walify',
+        desc: 'Maestro',
+        rarity: 'common',
+        weight: 8.2,
+        stats: { vel: 70, fin: 65, pas: 88, dri: 71, mar: 85, fis: 68, fintas: 3, pernaRuim: 3 }
+      },
+      {
+        id: 'ruan',
+        name: 'Ruan',
+        desc: 'Liso',
+        rarity: 'common',
+        weight: 8.5,
+        stats: { vel: 71, fin: 64, pas: 67, dri: 85, mar: 62, fis: 65, fintas: 3, pernaRuim: 2 }
+      },
+      {
+        id: 'ryan_bruno',
+        name: 'Ryan Bruno',
+        desc: 'Trator Habilidoso',
+        rarity: 'common',
+        weight: 8.2,
+        stats: { vel: 70, fin: 66, pas: 65, dri: 86, mar: 64, fis: 88, fintas: 3, pernaRuim: 2 }
+      },
+      {
+        id: 'joao_negao',
+        name: 'João Negão',
+        desc: 'Na Raça',
+        rarity: 'bronze',
+        weight: 8.5,
+        stats: { vel: 52, fin: 48, pas: 50, dri: 49, mar: 54, fis: 55, fintas: 1, pernaRuim: 1 }
+      },
+      {
+        id: 'octavio',
+        name: 'Octávio',
+        desc: 'Supremo',
+        rarity: 'legend',
+        weight: 1.5, // Bem difícil de cair
+        stats: { vel: 83, fin: 82, pas: 84, dri: 95, mar: 78, fis: 80, fintas: 4, pernaRuim: 4 }
+      },
+      {
+        id: 'vini',
+        name: 'Vini',
+        desc: 'Foguete',
+        rarity: 'common',
+        weight: 8.5,
+        stats: { vel: 88, fin: 58, pas: 60, dri: 63, mar: 55, fis: 59, fintas: 2, pernaRuim: 2 }
+      },
+      {
+        id: 'tutu',
+        name: 'Tutu',
+        desc: 'Café com Leite',
+        rarity: 'bronze',
+        weight: 8.5,
+        stats: { vel: 48, fin: 45, pas: 47, dri: 46, mar: 50, fis: 49, fintas: 1, pernaRuim: 1 }
+      }
+    ];
+
+    /* Definição dos 8 Atributos Selecionáveis (Estilo The Fenômeno) */
+    const ATTRIBUTES_META = [
+      { key: 'vel', label: 'VEL', fullName: 'Velocidade', isStar: false },
+      { key: 'fin', label: 'FIN', fullName: 'Finalização', isStar: false },
+      { key: 'pas', label: 'PAS', fullName: 'Passe', isStar: false },
+      { key: 'dri', label: 'DRI', fullName: 'Drible', isStar: false },
+      { key: 'mar', label: 'MAR', fullName: 'Marcação', isStar: false },
+      { key: 'fis', label: 'FIS', fullName: 'Físico', isStar: false },
+      { key: 'fintas', label: 'FINTAS', fullName: 'Fintas', isStar: true },
+      { key: 'pernaRuim', label: 'PERNA RUIM', fullName: 'Perna Ruim', isStar: true }
+    ];
+
+    /* =========================================================================
+       2. ESTADO DO JOGO
+    ========================================================================= */
+    let gameState = {
+      round: 1,
+      maxRounds: 8,
+      isSpinning: false,
+      currentPlayer: null,
+      appearanceCount: {}, // Controla repetições (máximo 2 aparições = 1 repetição por jogador)
+      selectedStats: {},   // Ex: { vel: { value: 95, from: 'Robinho' }, ... }
+      soundEnabled: true,
+      confettiActive: false
+    };
+
+    /* Calcula o Overall da Carta (média ponderada dos 6 atributos + bônus estrelas) */
+    function calculatePlayerOverall(stats) {
+      const avg6 = (stats.vel + stats.fin + stats.pas + stats.dri + stats.mar + stats.fis) / 6;
+      const starBonus = ((stats.fintas - 3) * 0.7) + ((stats.pernaRuim - 3) * 0.7);
+      return Math.min(99, Math.max(45, Math.round(avg6 + starBonus)));
+    }
+
+    function formatStars(count) {
+      return '★'.repeat(count) + '☆'.repeat(5 - count);
+    }
+
+    /* =========================================================================
+       3. SINTETIZADOR DE ÁUDIO WEB AUDIO API (SEM ARQUIVOS EXTERNOS)
+    ========================================================================= */
+    let audioCtx = null;
+
+    function getAudioCtx() {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+      return audioCtx;
+    }
+
+    function toggleSound() {
+      gameState.soundEnabled = !gameState.soundEnabled;
+      document.getElementById('sound-icon').textContent = gameState.soundEnabled ? '🔊' : '🔇';
+      document.getElementById('sound-label').textContent = gameState.soundEnabled ? 'Som ON' : 'Som OFF';
+    }
+
+    function playTone(freq, type = 'sine', duration = 0.1, vol = 0.08, delay = 0) {
+      if (!gameState.soundEnabled) return;
+      try {
+        const ctx = getAudioCtx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, ctx.currentTime + delay);
+        gain.gain.setValueAtTime(vol, ctx.currentTime + delay);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + delay + duration);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(ctx.currentTime + delay);
+        osc.stop(ctx.currentTime + delay + duration);
+      } catch (e) {}
+    }
+
+    function playSpinTick() {
+      playTone(420 + Math.random() * 180, 'triangle', 0.045, 0.05);
+    }
+
+    function playRevealSound(rarity) {
+      if (rarity === 'legend') {
+        // Fanfarra épica para Miguel, Victor ou Octávio
+        playTone(523.25, 'triangle', 0.25, 0.12, 0);
+        playTone(659.25, 'triangle', 0.25, 0.12, 0.1);
+        playTone(783.99, 'triangle', 0.3, 0.14, 0.2);
+        playTone(1046.5, 'sine', 0.5, 0.16, 0.32);
+      } else if (rarity === 'bronze') {
+        // Som engraçado descendente
+        playTone(300, 'sawtooth', 0.18, 0.07, 0);
+        playTone(210, 'sawtooth', 0.28, 0.07, 0.15);
+      } else {
+        playTone(440, 'sine', 0.15, 0.09, 0);
+        playTone(587.33, 'sine', 0.22, 0.1, 0.09);
+      }
+    }
+
+    function playPickSound() {
+      playTone(660, 'sine', 0.12, 0.1, 0);
+      playTone(880, 'triangle', 0.2, 0.12, 0.08);
+    }
+
+    function playVictoryFanfare() {
+      const notes = [523.25, 659.25, 783.99, 1046.5, 783.99, 1046.5];
+      notes.forEach((n, i) => playTone(n, 'triangle', 0.25, 0.13, i * 0.13));
+    }
+
+    /* =========================================================================
+       4. NAVEGAÇÃO ENTRE TELAS
+    ========================================================================= */
+    function hideAllScreens() {
+      document.getElementById('screen-start').classList.add('hidden');
+      document.getElementById('screen-transition').classList.add('hidden');
+      document.getElementById('screen-draft').classList.add('hidden');
+      document.getElementById('screen-result').classList.add('hidden');
+      gameState.confettiActive = false;
+    }
+
+    function goToStartScreen() {
+      hideAllScreens();
+      document.getElementById('screen-start').classList.remove('hidden');
+    }
+
+    function startDraftSequence() {
+      getAudioCtx();
+      playPickSound();
+      hideAllScreens();
+
+      const transScreen = document.getElementById('screen-transition');
+      const bar = document.getElementById('transition-bar');
+      transScreen.classList.remove('hidden');
+      bar.style.width = '0%';
+
+      setTimeout(() => { bar.style.width = '100%'; }, 60);
+
+      setTimeout(() => {
+        initNewDraft();
+      }, 1250);
+    }
+
+    function restartDraftDirectly() {
+      playPickSound();
+      initNewDraft();
+    }
+
+    /* =========================================================================
+       5. LÓGICA DO DRAFT (ROLETA + REGRA DE REPETIÇÃO MÁX. 1 VEZ + RARIDADES)
+    ========================================================================= */
+    function initNewDraft() {
+      hideAllScreens();
+      document.getElementById('screen-draft').classList.remove('hidden');
+
+      gameState.round = 1;
+      gameState.isSpinning = false;
+      gameState.currentPlayer = null;
+      gameState.appearanceCount = {};
+      gameState.selectedStats = {};
+
+      renderMyPlayerSlots();
+      startRoundSpin();
+    }
+
+    /* Sorteia ponderado respeitando o limite máximo de 2 aparições (1 repetição) */
+    function pickWeightedPlayer(excludeId = null) {
+      const eligible = PLAYERS_DB.filter(p => {
+        const count = gameState.appearanceCount[p.id] || 0;
+        if (count >= 2) return false; // Já apareceu e repetiu 1 vez (limite atingido)
+        if (excludeId && p.id === excludeId) return false; // Evita cair duas vezes seguidas na mesma rodada
+        return true;
+      });
+
+      const pool = eligible.length > 0 ? eligible : PLAYERS_DB;
+      const totalWeight = pool.reduce((acc, p) => acc + p.weight, 0);
+      let r = Math.random() * totalWeight;
+
+      for (const player of pool) {
+        r -= player.weight;
+        if (r <= 0) return player;
+      }
+      return pool[pool.length - 1];
+    }
+
+    /* Inicia a animação da roleta para a rodada atual */
+    function startRoundSpin() {
+      gameState.isSpinning = true;
+      document.getElementById('round-counter').textContent = `${gameState.round} / ${gameState.maxRounds}`;
+      document.getElementById('spin-status').innerHTML = `
+        <span class="inline-block px-3 py-1 rounded-full text-xs font-cyber uppercase tracking-wider bg-purple-600/30 border border-purple-400 text-purple-200 animate-pulse">
+          🎰 Girando a roleta da Bela Vista...
+        </span>`;
+      document.getElementById('pick-instruction').textContent = 'Sorteando jogador... aguarde!';
+
+      const finalTarget = pickWeightedPlayer(gameState.currentPlayer ? gameState.currentPlayer.id : null);
+      const totalTicks = 20;
+      let tick = 0;
+
+      function stepSpin() {
+        tick++;
+        playSpinTick();
+
+        if (tick < totalTicks) {
+          const randomPreview = PLAYERS_DB[Math.floor(Math.random() * PLAYERS_DB.length)];
+          renderDrawnCard(randomPreview, true);
+          // Desaceleração progressiva estilo roleta
+          const delay = 45 + Math.pow(tick / totalTicks, 2.2) * 190;
+          setTimeout(stepSpin, delay);
+        } else {
+          // Revela o jogador sorteado!
+          gameState.isSpinning = false;
+          gameState.currentPlayer = finalTarget;
+          gameState.appearanceCount[finalTarget.id] = (gameState.appearanceCount[finalTarget.id] || 0) + 1;
+
+          playRevealSound(finalTarget.rarity);
+          renderDrawnCard(finalTarget, false);
+
+          const isRepeat = gameState.appearanceCount[finalTarget.id] === 2;
+          let badgeMsg = `✨ ${finalTarget.name} apareceu! Escolha 1 atributo abaixo:`;
+          if (finalTarget.rarity === 'legend') {
+            badgeMsg = `🔥 CARTA RARA! ${finalTarget.name.toUpperCase()} (${finalTarget.desc})! Aproveite!`;
+          } else if (isRepeat) {
+            badgeMsg = `🔁 REPETIU (2ª e última vez): ${finalTarget.name}! Escolha 1 atributo:`;
+          }
+
+          document.getElementById('spin-status').innerHTML = `
+            <span class="inline-block px-3.5 py-1 rounded-full text-xs font-cyber uppercase tracking-wider ${
+              finalTarget.rarity === 'legend'
+                ? 'bg-yellow-500/25 border border-yellow-400 text-yellow-300 shadow-[0_0_15px_rgba(250,204,21,0.4)]'
+                : 'bg-yellow-500/15 border border-yellow-400/40 text-yellow-300'
+            }">
+              ${badgeMsg}
+            </span>`;
+
+          document.getElementById('pick-instruction').innerHTML =
+            `Clique no atributo de <strong class="text-white">${finalTarget.name}</strong> que você quer roubar:`;
+        }
+      }
+
+      stepSpin();
+    }
+
+    /* Renderiza a carta sorteada no estilo The Fenômeno (Rótulos Amarelos + Números Brancos) */
+    function renderDrawnCard(player, isRolling) {
+      const cardEl = document.getElementById('drawn-card');
+      cardEl.classList.remove('card-legend', 'card-bronze');
+      if (!isRolling) {
+        if (player.rarity === 'legend') cardEl.classList.add('card-legend');
+        if (player.rarity === 'bronze') cardEl.classList.add('card-bronze');
+      }
+
+      const ovr = calculatePlayerOverall(player.stats);
+      document.getElementById('drawn-ovr').textContent = ovr;
+      document.getElementById('drawn-name').textContent = player.name;
+      document.getElementById('drawn-desc').textContent = player.desc;
+
+      const badgeEl = document.getElementById('drawn-badge');
+      if (player.rarity === 'legend') {
+        badgeEl.textContent = '★ LENDÁRIO ★';
+        badgeEl.className = 'inline-block text-[11px] font-cyber uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-yellow-400 text-black font-black mb-1';
+      } else if (player.rarity === 'bronze') {
+        badgeEl.textContent = 'RESENHA';
+        badgeEl.className = 'inline-block text-[11px] font-cyber uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-amber-900/60 text-amber-300 border border-amber-600/50 mb-1';
+      } else {
+        badgeEl.textContent = 'BELA VISTA';
+        badgeEl.className = 'inline-block text-[11px] font-cyber uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-yellow-500/20 text-yellow-300 border border-yellow-400/40 mb-1';
+      }
+
+      const grid = document.getElementById('drawn-stats-grid');
+      grid.innerHTML = '';
+
+      ATTRIBUTES_META.forEach(attr => {
+        const alreadyPicked = Boolean(gameState.selectedStats[attr.key]);
+        const val = player.stats[attr.key];
+        const displayVal = attr.isStar ? `${val}★` : val;
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.disabled = isRolling || alreadyPicked;
+        btn.className = 'stat-pick-btn rounded-xl px-3 py-2.5 flex items-center justify-between text-left cursor-pointer';
+
+        if (!isRolling && !alreadyPicked) {
+          btn.onclick = () => selectAttributeFromPlayer(attr.key);
+        }
+
+        btn.innerHTML = `
+          <div>
+            <div class="stat-label-yellow text-sm sm:text-base leading-none">${attr.label}</div>
+            <div class="text-[10px] text-white/60 mt-0.5">${attr.fullName}</div>
+          </div>
+          <div class="text-right">
+            <span class="stat-value-white text-2xl sm:text-3xl leading-none ${attr.isStar ? 'text-yellow-300' : ''}">
+              ${displayVal}
+            </span>
+            ${alreadyPicked ? '<div class="text-[9px] text-purple-300 uppercase">Preenchido</div>' : ''}
+          </div>
+        `;
+        grid.appendChild(btn);
+      });
+    }
+
+    /* Seleciona 1 atributo do jogador atual para a carta do usuário */
+    function selectAttributeFromPlayer(attrKey) {
+      if (gameState.isSpinning || !gameState.currentPlayer || gameState.selectedStats[attrKey]) return;
+
+      playPickSound();
+      const player = gameState.currentPlayer;
+      gameState.selectedStats[attrKey] = {
+        value: player.stats[attrKey],
+        from: player.name
+      };
+
+      renderMyPlayerSlots();
+
+      if (gameState.round >= gameState.maxRounds) {
+        // Draft finalizado! Mostra tela de Nota da IA
+        setTimeout(() => {
+          showFinalResultScreen();
+        }, 450);
+      } else {
+        gameState.round++;
+        startRoundSpin();
+      }
+    }
+
+    /* Atualiza a carta lateral "Seu Jogador Perfeito" */
+    function renderMyPlayerSlots() {
+      const container = document.getElementById('my-player-slots');
+      container.innerHTML = '';
+
+      let filledCount = 0;
+      let numericSum = 0;
+      let numericCount = 0;
+
+      ATTRIBUTES_META.forEach(attr => {
+        const picked = gameState.selectedStats[attr.key];
+        if (picked) {
+          filledCount++;
+          if (!attr.isStar) {
+            numericSum += picked.value;
+            numericCount++;
+          }
+        }
+
+        const slotDiv = document.createElement('div');
+        slotDiv.className = picked
+          ? 'bg-gradient-to-r from-purple-950/90 to-black border border-yellow-400/50 rounded-xl px-3 py-2 flex items-center justify-between'
+          : 'bg-black/50 border border-dashed border-purple-500/30 rounded-xl px-3 py-2 flex items-center justify-between opacity-70';
+
+        slotDiv.innerHTML = `
+          <div class="min-w-0 pr-1">
+            <div class="stat-label-yellow text-sm leading-none">${attr.label}</div>
+            <div class="text-[10px] text-purple-300 truncate mt-0.5">
+              ${picked ? picked.from : 'Aguardando...'}
+            </div>
+          </div>
+          <div class="stat-value-white text-xl sm:text-2xl leading-none shrink-0">
+            ${picked ? (attr.isStar ? `${picked.value}★` : picked.value) : '--'}
+          </div>
+        `;
+        container.appendChild(slotDiv);
+      });
+
+      document.getElementById('slots-progress').textContent = `${filledCount} / 8`;
+      document.getElementById('my-live-ovr').textContent = numericCount > 0 ? Math.round(numericSum / numericCount) : '--';
+    }
+
+    /* =========================================================================
+       6. TELA FINAL: CÁLCULO DE NOTA JUSTA (0 A 10) + ANÁLISE DETALHADA DA IA
+    ========================================================================= */
+    function showFinalResultScreen() {
+      hideAllScreens();
+      document.getElementById('screen-result').classList.remove('hidden');
+
+      const s = gameState.selectedStats;
+      const statsObj = {
+        vel: s.vel.value,
+        fin: s.fin.value,
+        pas: s.pas.value,
+        dri: s.dri.value,
+        mar: s.mar.value,
+        fis: s.fis.value,
+        fintas: s.fintas.value,
+        pernaRuim: s.pernaRuim.value
+      };
+
+      const finalOvr = calculatePlayerOverall(statsObj);
+      document.getElementById('final-ovr').textContent = finalOvr;
+
+      // Monta a lista de atributos na carta final
+      const listEl = document.getElementById('final-stats-list');
+      listEl.innerHTML = '';
+      ATTRIBUTES_META.forEach(attr => {
+        const item = s[attr.key];
+        const div = document.createElement('div');
+        div.className = 'bg-black/65 border border-yellow-500/25 rounded-xl px-3 py-2 flex items-center justify-between';
+        div.innerHTML = `
+          <div class="min-w-0 pr-1">
+            <div class="stat-label-yellow text-sm leading-none">${attr.label}</div>
+            <div class="text-[10px] text-yellow-200/75 truncate mt-0.5">${item.from}</div>
+          </div>
+          <div class="stat-value-white text-2xl leading-none">
+            ${attr.isStar ? `${item.value}★` : item.value}
+          </div>
+        `;
+        listEl.appendChild(div);
+      });
+
+      // Fórmula rigorosa e justa de Nota de 0.0 a 10.0 (Nota 10 é extremamente difícil!)
+      // Máximo teórico real do elenco: VEL 95, FIN 98, PAS 90, DRI 99, MAR 95, FIS 90, Fintas 5★, Perna Ruim 5★ (média ~94.5)
+      const avgMain = (statsObj.vel + statsObj.fin + statsObj.pas + statsObj.dri + statsObj.mar + statsObj.fis) / 6;
+      const starsAvg = (statsObj.fintas + statsObj.pernaRuim) / 2; // 1 a 5
+
+      // Pontuação base exigente: média 93+ e estrelas 4.5+ chegam perto do 10
+      let rawScore = ((avgMain - 46) / 47.2) * 8.4 + ((starsAvg - 1) / 4) * 1.65;
+
+      // Penalidades justas se houver algum ponto fraco evidente
+      const weakIssues = [];
+      if (statsObj.vel < 82) weakIssues.push(`Velocidade (${statsObj.vel} de ${s.vel.from}) deixou o jogador pesado na transição`);
+      if (statsObj.fin < 82) weakIssues.push(`Finalização (${statsObj.fin} de ${s.fin.from}) faz perder gols cara a cara`);
+      if (statsObj.pas < 80) weakIssues.push(`Passe (${statsObj.pas} de ${s.pas.from}) compromete a armação das jogadas`);
+      if (statsObj.dri < 85) weakIssues.push(`Drible (${statsObj.dri} de ${s.dri.from}) abaixo do nível dos craques da Bela Vista`);
+      if (statsObj.mar < 82) weakIssues.push(`Marcação (${statsObj.mar} de ${s.mar.from}) deixa espaços na defesa`);
+      if (statsObj.fis < 80) weakIssues.push(`Físico (${statsObj.fis} de ${s.fis.from}) perde dividida no corpo a corpo`);
+      if (statsObj.fintas < 4) weakIssues.push(`Fintas (${statsObj.fintas}★ de ${s.fintas.from}) limita os dribles curtos na quadra`);
+      if (statsObj.pernaRuim < 4) weakIssues.push(`Perna Ruim (${statsObj.pernaRuim}★ de ${s.pernaRuim.from}) torna o chute previsível`);
+
+      // Bônus se tiver 4 ou mais atributos >= 90
+      const eliteCount = [statsObj.vel, statsObj.fin, statsObj.pas, statsObj.dri, statsObj.mar, statsObj.fis].filter(v => v >= 90).length;
+      if (eliteCount >= 5 && statsObj.fintas >= 4 && statsObj.pernaRuim >= 4) {
+        rawScore += 0.35;
+      }
+
+      let finalGrade = Math.min(10, Math.max(0, Number(rawScore.toFixed(1))));
+
+      // Garante que Nota 10.0 só saia se realmente tiver nível absurdo (zero fraquezas críticas)
+      if (finalGrade >= 9.9 && (avgMain < 91.5 || statsObj.fintas < 4 || statsObj.pernaRuim < 4)) {
+        finalGrade = 9.7;
+      }
+
+      // Exibe Nota e Barra
+      document.getElementById('ai-score-number').textContent = finalGrade.toFixed(1);
+      setTimeout(() => {
+        document.getElementById('ai-score-bar').style.width = `${finalGrade * 10}%`;
+      }, 120);
+
+      // Textos da IA conforme a nota
+      const archetypeEl = document.getElementById('final-archetype');
+      const verdictTitle = document.getElementById('ai-verdict-title');
+      const verdictText = document.getElementById('ai-verdict-text');
+      const missingBox = document.getElementById('ai-missing-points');
+      const perfBanner = document.getElementById('perfection-banner');
+      const finalCardBox = document.getElementById('final-card-box');
+
+      finalCardBox.classList.remove('card-legend', 'card-bronze');
+      perfBanner.classList.add('hidden');
+
+      if (finalGrade === 10.0) {
+        // NOTA 10 PERFEITA!
+        perfBanner.classList.remove('hidden');
+        finalCardBox.classList.add('card-legend');
+        archetypeEl.textContent = 'DEUS DA QUADRA BELA VISTA';
+        verdictTitle.textContent = 'NOTA 10.0 — INACREDITÁVEL!';
+        verdictText.textContent =
+          'Você atingiu o impossível! Combinou a elite absoluta da Quadra Bela Vista em todos os fundamentos, sem nenhum ponto fraco e com estrelas de sobra. Esse jogador ganha qualquer campeonato sozinho!';
+        missingBox.innerHTML = `<div class="text-yellow-300 font-bold">✅ Não faltou absolutamente nada! Perfeição máxima alcançada!</div>`;
+        gameState.confettiActive = true;
+        playVictoryFanfare();
+      } else if (finalGrade >= 9.0) {
+        finalCardBox.classList.add('card-legend');
+        archetypeEl.textContent = 'Fenômeno da Bela Vista';
+        verdictTitle.textContent = `Nota ${finalGrade.toFixed(1)} — Quase um 10 histórico!`;
+        verdictText.textContent =
+          'Seu jogador ficou monstruoso e domina a quadra inteira, mas a régua para o 10.0 aqui é implacável. Veja exatamente o que impediu a nota máxima:';
+        missingBox.innerHTML = weakIssues.slice(0, 3).map(w => `<div>• ${w}</div>`).join('') ||
+          '<div>• Faltou apenas 1 ou 2 pontos extras nos atributos principais para alcançar a perfeição absoluta.</div>';
+        playVictoryFanfare();
+      } else if (finalGrade >= 7.5) {
+        archetypeEl.textContent = 'Titular Absoluto';
+        verdictTitle.textContent = `Nota ${finalGrade.toFixed(1)} — Jogador muito forte!`;
+        verdictText.textContent =
+          'Excelente montagem! É aquele jogador que todo time quer escolher primeiro na Quadra Bela Vista, porém ainda ficou longe do 10 perfeito pelos seguintes motivos:';
+        missingBox.innerHTML = weakIssues.slice(0, 3).map(w => `<div>• ${w}</div>`).join('');
+      } else if (finalGrade >= 5.5) {
+        archetypeEl.textContent = 'Jogador de Composição';
+        verdictTitle.textContent = `Nota ${finalGrade.toFixed(1)} — Mediano na resenha`;
+        verdictText.textContent =
+          'Tem seus lampejos de qualidade, mas a roleta não ajudou tanto. Para chegar perto do 10, faltou roubar os atributos certos dos craques raros:';
+        missingBox.innerHTML = weakIssues.slice(0, 4).map(w => `<div>• ${w}</div>`).join('');
+      } else {
+        finalCardBox.classList.add('card-bronze');
+        archetypeEl.textContent = 'Só na Resenha';
+        verdictTitle.textContent = `Nota ${finalGrade.toFixed(1)} — Deu ruim no Draft!`;
+        verdictText.textContent =
+          'A roleta castigou pesado! Esse jogador vai cansar no primeiro pique e isolar a bola na grade da quadra. Olha o que faltou:';
+        missingBox.innerHTML = weakIssues.slice(0, 4).map(w => `<div>• ${w}</div>`).join('');
+      }
+    }
+
+    /* =========================================================================
+       7. ANIMAÇÃO DE FUNDO ESPACIAL (ESTRELAS + PARTÍCULAS ROXAS + CONFETES NOTA 10)
+    ========================================================================= */
+    const canvas = document.getElementById('space-canvas');
+    const ctx = canvas.getContext('2d');
+    let stars = [];
+    let confetti = [];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+
+    function initParticles() {
+      resizeCanvas();
+      stars = Array.from({ length: 85 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 1.9 + 0.4,
+        speed: Math.random() * 0.25 + 0.05,
+        purple: Math.random() > 0.45,
+        alpha: Math.random() * 0.8 + 0.2
+      }));
+
+      confetti = Array.from({ length: 90 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height - canvas.height,
+        w: Math.random() * 8 + 4,
+        h: Math.random() * 5 + 3,
+        color: ['#facc15', '#a855f7', '#ec4899', '#38bdf8', '#ffffff'][Math.floor(Math.random() * 5)],
+        vy: Math.random() * 2.5 + 1.5,
+        vx: (Math.random() - 0.5) * 1.5,
+        rot: Math.random() * 360
+      }));
+    }
+
+    function animateBackground() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      // Estrelas espaciais roxas e brancas
+      stars.forEach(s => {
+        s.y -= s.speed;
+        if (s.y < 0) {
+          s.y = canvas.height;
+          s.x = Math.random() * canvas.width;
+        }
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        ctx.fillStyle = s.purple
+          ? `rgba(192, 132, 252, ${s.alpha})`
+          : `rgba(255, 255, 255, ${s.alpha * 0.7})`;
+        ctx.fill();
+      });
+
+      // Confetes dourados e roxos caso tire Nota 10
+      if (gameState.confettiActive) {
+        confetti.forEach(c => {
+          c.y += c.vy;
+          c.x += c.vx;
+          c.rot += 4;
+          if (c.y > canvas.height) {
+            c.y = -10;
+            c.x = Math.random() * canvas.width;
+          }
+          ctx.save();
+          ctx.translate(c.x, c.y);
+          ctx.rotate((c.rot * Math.PI) / 180);
+          ctx.fillStyle = c.color;
+          ctx.fillRect(-c.w / 2, -c.h / 2, c.w, c.h);
+          ctx.restore();
+        });
+      }
+
+      requestAnimationFrame(animateBackground);
+    }
+
+    window.addEventListener('resize', resizeCanvas);
+    window.onload = function () {
+      initParticles();
+      animateBackground();
+    };
+  </script>
+</body>
+</html>
